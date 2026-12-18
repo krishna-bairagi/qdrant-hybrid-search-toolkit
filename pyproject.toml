@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qdrant-hybrid-search-toolkit"
+version = "0.1.0"
+description = "Hybrid dense + sparse BM25 search, RRF/DBSF fusion, progressive fallback, and retrieval evaluation (Recall@k, MRR, NDCG) toolkit for Qdrant."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Krishna Bairagi", email = "krishnabairagi2001@gmail.com" },
+]
+keywords = [
+    "qdrant",
+    "hybrid-search",
+    "rag",
+    "vector-database",
+    "bm25",
+    "rrf",
+    "dbsf",
+    "information-retrieval",
+    "evaluation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Database",
+]
+dependencies = [
+    "qdrant-client>=1.12.0",
+    "pydantic>=2.7.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+gemini = ["google-genai>=1.0.0"]
+openai = ["openai>=1.30.0"]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/krishna-bairagi/qdrant-hybrid-search-toolkit"
+Repository = "https://github.com/krishna-bairagi/qdrant-hybrid-search-toolkit"
+Issues = "https://github.com/krishna-bairagi/qdrant-hybrid-search-toolkit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qdrant_hybrid"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+ignore = ["E501"]
