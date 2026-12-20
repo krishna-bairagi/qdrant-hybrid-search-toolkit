@@ -17,6 +17,7 @@ from qdrant_hybrid.engine import (
 )
 from qdrant_hybrid.evaluator import (
     RetrievalEvaluator,
+    average_precision_at_k,
     dcg_at_k,
     format_comparison_table,
     mrr_at_k,
@@ -52,6 +53,7 @@ __all__ = [
     "SearchResponse",
     "SearchResult",
     "TokenOverlapReranker",
+    "average_precision_at_k",
     "build_qdrant_filter",
     "dcg_at_k",
     "default_tokenize",

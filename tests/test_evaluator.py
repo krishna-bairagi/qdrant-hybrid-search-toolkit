@@ -11,6 +11,7 @@ from qdrant_hybrid import (
     EvalQuery,
     HybridSearchEngine,
     RetrievalEvaluator,
+    average_precision_at_k,
     dcg_at_k,
     format_comparison_table,
     mrr_at_k,
@@ -40,6 +41,19 @@ def test_exact_mrr_at_k() -> None:
     assert mrr_at_k(["d1", "d3", "d5"], relevant, k=3) == pytest.approx(0.5)
     assert mrr_at_k(["d1", "d2", "d3"], relevant, k=3) == pytest.approx(1 / 3)
     assert mrr_at_k(["d1", "d2", "d4"], relevant, k=3) == pytest.approx(0.0)
+
+
+def test_exact_average_precision_at_k() -> None:
+    relevant = {"d2", "d4"}
+    # Hits at ranks 2 (P@2=1/2) and 4 (P@4=2/4) -> AP@4 = (0.5 + 0.5) / 2 = 0.5
+    assert average_precision_at_k(["d1", "d2", "d3", "d4"], relevant, k=4) == pytest.approx(0.5)
+    # Perfect ranking -> 1.0
+    assert average_precision_at_k(["d2", "d4", "d1"], relevant, k=3) == pytest.approx(1.0)
+    # Deduplication safeguard & edge cases
+    assert average_precision_at_k(["d2", "d2", "d4"], relevant, k=3) == pytest.approx(1.0)
+    assert average_precision_at_k(["d1", "d3"], relevant, k=3) == pytest.approx(0.0)
+    assert average_precision_at_k(["d2"], set(), k=3) == pytest.approx(0.0)
+    assert average_precision_at_k(["d2"], relevant, k=0) == pytest.approx(0.0)
 
 
 def test_exact_binary_and_graded_ndcg_at_k() -> None:

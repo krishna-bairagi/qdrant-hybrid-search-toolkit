@@ -55,6 +55,22 @@ def mrr_at_k(retrieved_ids: Sequence[str], relevant_ids: set[str], k: int) -> fl
     return 0.0
 
 
+def average_precision_at_k(
+    retrieved_ids: Sequence[str], relevant_ids: set[str], k: int
+) -> float:
+    """Compute Average Precision at k (AP@k) over deduplicated top-k results."""
+    if k <= 0 or not relevant_ids:
+        return 0.0
+    top_k = _dedupe_top_k(retrieved_ids, k)
+    hits = 0
+    precision_sum = 0.0
+    for rank, doc_id in enumerate(top_k, start=1):
+        if doc_id in relevant_ids:
+            hits += 1
+            precision_sum += hits / rank
+    return precision_sum / min(len(relevant_ids), k)
+
+
 def dcg_at_k(
     retrieved_ids: Sequence[str],
     relevance_grades: Mapping[str, float],
